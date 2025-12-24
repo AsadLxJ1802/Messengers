@@ -18,7 +18,7 @@ elModalWrapper.addEventListener("click", (evt) => evt.target.id == "wrapper" && 
 // Modal code
 
 
-
+// Render Part Start
 function renderTodos(arr, list) {
     list.innerHTML = null
     arr.forEach( item => {
@@ -31,17 +31,22 @@ function renderTodos(arr, list) {
             <div class="text-end">
                 <button onclick="hendleUpdateBtn('${item.id}')" class="bg-white/20 border-transparent shadow-[0_0_10px_0_#0000003b] py-2 px-3 rounded-[10px] border-[2px]"><img src="./images/edit.png" alt="edit" width="20" height="20"></button>
                 <button onclick="hendleDeleteBtn('${item.id}')" class="bg-white/20 border-transparent shadow-[0_0_10px_0_#0000003b] py-2 px-3 rounded-[10px] border-[2px]"><img src="./images/delete.png" alt="edit" width="20" height="20"></button>
+                <button onclick="hendleReadBtn('${item.content}')" class="bg-white/20 border-transparent shadow-[0_0_10px_0_#0000003b] py-2 px-3 rounded-[10px] border-[2px]"><img src="./images/open-book.png" alt="edit" width="20" height="20"></button>
             </div> 
         </li>       
         `
         list.appendChild(elitem )
     })
 }
+// Render Part End
 
+// Alltods Part Start
 function getAlltods() {
     axios.get("http://localhost:3000/todos").then(res => renderTodos(res.data, elList))
 }
 getAlltods()
+// Alltods Part Start
+
 
 
 // Delete Part Start 
@@ -105,6 +110,12 @@ function hendleClickUpdateeBtn(id) {
             showModal(false);       
 }
 
-
-
 // Update Part End
+
+// Read Part Start
+
+function hendleReadBtn(id) {
+    alert(id)
+    
+}
+// Read Part End
